@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIDHI'S KITCHEN</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #222;
+}
+
+header {
+    background: #8b0000;
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 6px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.item button {
+    background: #8b0000;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    background: #8b0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.payment-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    background: #eee;
+}
+
+.gpay {
+    background: #0f9d58;
+    color: white;
+}
+
+.phonepe {
+    background: #5f259f;
+    color: white;
+}
+
+.cash {
+    background: #333;
+    color: white;
+}
+
+.qty button {
+    padding: 5px 10px;
+    margin: 0 4px;
+}
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8b0000;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+.center {
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>VIDHI'S KITCHEN</h1>
+    <p>Welcome! Order Your Favourite Food</p>
+</header>
+
+<div class="container">
+
+<!-- CUSTOMER DETAILS -->
+<div id="menuPage">
+
+    <div class="card">
+        <h2>Customer Details</h2>
+        <input type="text" id="customerName" placeholder="Enter Your Name">
+        <input type="number" id="tableNumber" placeholder="Enter Table Number">
+    </div>
+
+    <div class="card">
+        <h2>Our Food Menu</h2>
+        <div id="foodList"></div>
+    </div>
+
+    <div class="card">
+        <h2>Your Cart</h2>
+        <div id="cartList">No items added yet.</div>
+        <div class="total" id="totalAmount">Total: ₹0</div>
+        <button class="main-btn" onclick="reviewOrder()">PLACE ORDER</button>
+    </div>
+
+</div>
+
+<!-- ORDER REVIEW -->
+<div id="reviewPage" class="hidden">
+
+    <div class="card">
+        <h2 class="center">Order Review</h2>
+
+        <p id="reviewCustomer"></p>
+        <p id="reviewTable"></p>
+
+        <hr style="margin:15px 0">
+
+        <div id="reviewItems"></div>
+
+        <div class="total" id="reviewTotal"></div>
+
+        <hr style="margin:15px 0">
+
+        <h3>ऑर्डर कन्फर्म होने वाला है।</h3>
+
+        <p style="margin-top:8px">
+            अभी भी आपको कोई आइटम ऐड करनी है या ऑर्डर कैंसल करना है तो आप कर सकते हैं।
+            इसके बाद कोई भी अपडेट नहीं होगा। फिर आपको अपने दिए हुए ऑर्डर का पेमेंट करना होगा।
+        </p>
+
+        <br>
+
+        <h3>Your order is about to be confirmed.</h3>
+
+        <p style="margin-top:8px">
+            You can still add an item or cancel your order now.
+            No changes will be possible after confirmation.
+            After that, you will need to pay for the order you placed.
+        </p>
+
+        <button class="main-btn" onclick="confirmOrder()">
+            CONFIRM ORDER
+        </button>
+
+        <button class="main-btn" style="background:#555"
+            onclick="backToMenu()">
+            BACK TO MENU
+        </button>
+
+        <button class="main-btn" style="background:#b00020"
+            onclick="cancelOrder()">
+            CANCEL ORDER
+        </button>
+    </div>
+
+</div>
+
+<!-- PAYMENT PAGE -->
+<div id="paymentPage" class="hidden">
+
+    <div class="card center">
+        <h2>Choose Payment Method</h2>
+        <p style="margin-top:12px">Your Order Amount</p>
+
+        <div class="total" id="paymentTotal"></div>
+
+        <button class="payment-btn" style="background:#25D366;color:white"
+            onclick="sendOrderToWhatsApp()">
+            SEND ORDER TO WHATSAPP
+        </button>
+
+        <button class="payment-btn cash" onclick="cashPayment()">
+            CASH ON HAND
+        </button>
+
+        <button class="payment-btn phonepe" onclick="phonePayment()">
+            PHONE PAY
+        </button>
+
+        <button class="payment-btn gpay" onclick="googlePayment()">
+            GOOGLE PAY
+        </button>
+
+        <button class="main-btn" style="background:#555"
+            onclick="backToReview()">
+            BACK
+        </button>
+    </div>
+
+</div>
+
+<!-- CASH MESSAGE -->
+<div id="cashPage" class="hidden">
+
+    <div class="card center">
+        <h2>Cash Payment</h2>
+        <h3 style="margin-top:20px">धन्यवाद!</h3>
+
+        <p style="margin-top:12px">
+            कृपया पेमेंट करने के लिए काउंटर पर जाएं।
+        </p>
+
+        <p style="margin-top:12px">
+            Please visit the counter to complete your payment.
+        </p>
+
+        <div class="total" id="cashTotal"></div>
+
+        <button class="main-btn" onclick="location.reload()">
+            DONE
+        </button>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// UPI DETAILS
+const UPI_ID = "gauravsampat911@okhdfcbank";
+const RECEIVER_NAME = "VIDHI'S KITCHEN";
+const OWNER_WHATSAPP = "919904598292"; // Country code +91, without + or spaces
+
+// FOOD MENU
+const foods = [
+    { name: "Pizza", price: 120 },
+    { name: "Veg Burger", price: 60 },
+    { name: "Cheese Sandwich", price: 80 },
+    { name: "Maggi", price: 40 },
+    { name: "Cold Coffee", price: 70 },
+    { name: "Tea", price: 20 },
+    { name: "French Fries", price: 60 },
+    { name: "Manchurian", price: 90 }
+];
+
+let cart = {};
+let finalAmount = 0;
+let orderConfirmed = false;
+
+// SHOW FOOD ITEMS
+function showFood() {
+    let html = "";
+
+    foods.forEach((food, index) => {
+        html += `
+        <div class="item" style="padding:12px 0;border-bottom:1px solid #eee">
+            <div>
+                <b>${food.name}</b><br>
+                ₹${food.price}
+            </div>
+            <button onclick="addItem(${index})">ADD +</button>
+        </div>`;
+    });
+
+    document.getElementById("foodList").innerHTML = html;
+}
+
+// ADD ITEM
+function addItem(index) {
+    if (orderConfirmed) return;
+
+    let name = foods[index].name;
+
+    if (!cart[name]) {
+        cart[name] = {
+            price: foods[index].price,
+            qty: 0
+        };
+    }
+
+    cart[name].qty++;
+    updateCart();
+}
+
+// CHANGE QUANTITY
+function changeQty(name, change) {
+    if (orderConfirmed) return;
+
+    cart[name].qty += change;
+
+    if (cart[name].qty <= 0) {
+        delete cart[name];
+    }
+
+    updateCart();
+}
+
+// CALCULATE TOTAL
+function calculateTotal() {
+    let total = 0;
+
+    Object.values(cart).forEach(item => {
+        total += item.price * item.qty;
+    });
+
+    return total;
+}
+
+// UPDATE CART
+function updateCart() {
+    let html = "";
+
+    Object.keys(cart).forEach(name => {
+        let item = cart[name];
+
+        html += `
+        <div style="padding:10px 0;border-bottom:1px solid #ddd">
+            <b>${name}</b>
+            <br>
+            ₹${item.price} × ${item.qty}
+            <span class="qty">
+                <button onclick="changeQty('${name}',-1)">-</button>
+                ${item.qty}
+                <button onclick="changeQty('${name}',1)">+</button>
+            </span>
+            <br>
+            Subtotal: ₹${item.price * item.qty}
+        </div>`;
+    });
+
+    if (html === "") {
+        html = "No items added yet.";
+    }
+
+    document.getElementById("cartList").innerHTML = html;
+
+    document.getElementById("totalAmount").innerText =
+        "Total: ₹" + calculateTotal();
+}
+
+// SHOW PAGE
+function showPage(page) {
+    document.getElementById("menuPage").classList.add("hidden");
+    document.getElementById("reviewPage").classList.add("hidden");
+    document.getElementById("paymentPage").classList.add("hidden");
+    document.getElementById("cashPage").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+// REVIEW ORDER
+function reviewOrder() {
+    let name = document.getElementById("customerName").value.trim();
+    let table = document.getElementById("tableNumber").value.trim();
+
+    if (!name || !table) {
+        alert("Please enter your name and table number.");
+        return;
+    }
+
+    if (calculateTotal() <= 0) {
+        alert("Please add at least one food item.");
+        return;
+    }
+
+    document.getElementById("reviewCustomer").innerText =
+        "Customer: " + name;
+
+    document.getElementById("reviewTable").innerText =
+        "Table Number: " + table;
+
+    let html = "";
+
+    Object.keys(cart).forEach(item => {
+        html += `<p>${item} × ${cart[item].qty} = ₹${cart[item].price * cart[item].qty}</p>`;
+    });
+
+    document.getElementById("reviewItems").innerHTML = html;
+
+    document.getElementById("reviewTotal").innerText =
+        "Total: ₹" + calculateTotal();
+
+    showPage("reviewPage");
+}
+
+// BACK TO MENU
+function backToMenu() {
+    showPage("menuPage");
+}
+
+// CANCEL ORDER
+function cancelOrder() {
+    if (confirm("Are you sure you want to cancel your order?")) {
+        cart = {};
+        orderConfirmed = false;
+        updateCart();
+        showPage("menuPage");
+    }
+}
+
+// CONFIRM ORDER
+function confirmOrder() {
+    if (calculateTotal() <= 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    orderConfirmed = true;
+    finalAmount = calculateTotal();
+
+    document.getElementById("paymentTotal").innerText =
+        "₹" + finalAmount;
+
+    showPage("paymentPage");
+}
+
+// BACK TO REVIEW
+function backToReview() {
+    showPage("reviewPage");
+}
+
+// CASH PAYMENT
+function cashPayment() {
+    document.getElementById("cashTotal").innerText =
+        "Amount: ₹" + finalAmount;
+
+    showPage("cashPage");
+}
+
+// CREATE UPI PAYMENT LINK
+function getUPILink() {
+    const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: RECEIVER_NAME,
+        am: finalAmount.toFixed(2),
+        cu: "INR",
+        tn: "Vidhi Kitchen Order"
+    });
+
+    return "upi://pay?" + params.toString();
+}
+
+// PHONE PAY
+function phonePayment() {
+    if (finalAmount <= 0) return;
+
+    window.location.href = getUPILink();
+}
+
+// GOOGLE PAY
+function googlePayment() {
+    if (finalAmount <= 0) {
+        alert("Invalid order amount.");
+        return;
+    }
+
+    const upiLink = getUPILink();
+
+    // Open Android UPI app chooser.
+    // Customer can select Google Pay if installed.
+    window.location.href = upiLink;
+}
+
+// SEND CUSTOMER ORDER TO OWNER ON WHATSAPP
+function sendOrderToWhatsApp() {
+    const customerName = document.getElementById("customerName").value.trim();
+    const tableNumber = document.getElementById("tableNumber").value.trim();
+
+    if (!customerName || !tableNumber || finalAmount <= 0) {
+        alert("Order details are missing. Please go back and check your order.");
+        return;
+    }
+
+    let message = "NEW ORDER - VIDHI'S KITCHEN%0A";
+    message += "Customer: " + encodeURIComponent(customerName) + "%0A";
+    message += "Table Number: " + encodeURIComponent(tableNumber) + "%0A";
+    message += "--------------------%0A";
+
+    Object.keys(cart).forEach(name => {
+        const item = cart[name];
+        message += encodeURIComponent(name) + " x " + item.qty +
+                   " = Rs. " + (item.price * item.qty) + "%0A";
+    });
+
+    message += "--------------------%0A";
+    message += "TOTAL: Rs. " + finalAmount + "%0A";
+    message += "Payment: Not confirmed by this message";
+
+    const whatsappURL = "https://wa.me/" + OWNER_WHATSAPP + "?text=" + message;
+    window.open(whatsappURL, "_blank");
+}
+
+// START
+showFood();
+updateCart();
+
+</script>
+
+</body>
+</html>
